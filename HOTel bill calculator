@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hotel Bill Calculator</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+        }
+        input {
+            margin: 5px;
+            padding: 5px;
+        }
+        button {
+            padding: 5px 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Hotel Bill Calculator</h2>
+
+Room Rate: <input type="number" id="rate"><br>
+Nights: <input type="number" id="nights"><br>
+Extra Charges: <input type="number" id="extra"><br>
+Tax (%): <input type="number" id="tax"><br><br>
+
+<button onclick="calculate()">Calculate</button>
+
+<h3 id="result"></h3>
+
+<script>
+function calculate() {
+    let rate = parseFloat(document.getElementById("rate").value) || 0;
+    let nights = parseFloat(document.getElementById("nights").value) || 0;
+    let extra = parseFloat(document.getElementById("extra").value) || 0;
+    let tax = parseFloat(document.getElementById("tax").value) || 0;
+
+    let subtotal = (rate * nights) + extra;
+    let total = subtotal + (subtotal * tax / 100);
+
+    document.getElementById("result").innerHTML =
+        "Total Bill: $" + total.toFixed(2);
+}
+</script>
+
+</body>
+</html>
